@@ -1,0 +1,38 @@
+{
+  "machine_type": "bearing",
+  "audio_config": {
+    "sample_rate": 16000,
+    "target_seconds": 10.0,
+    "n_fft": 1024,
+    "hop_length": 512,
+    "n_mels": 128,
+    "n_mfcc": 40,
+    "target_frames": 320,
+    "feature_mode": "fusion",
+    "peak_normalize": false,
+    "trim_silence": false,
+    "trim_top_db": 30,
+    "mel_db_ref": "constant",
+    "mel_top_db": 80.0,
+    "pad_mode": "edge"
+  },
+  "train_config": {
+    "batch_size": 64,
+    "epochs": 60,
+    "validation_split": 0.1,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "patience": 8,
+    "lr_patience": 3,
+    "min_learning_rate": 1e-05,
+    "model_variant": "regularized",
+    "weight_decay": 1e-05,
+    "noise_std": 0.03
+  },
+  "score_mode": "mean",
+  "top_k_ratio": 0.1,
+  "normalizer_mode": "per_bin",
+  "max_train": null,
+  "max_test": null,
+  "use_cache": true
+}

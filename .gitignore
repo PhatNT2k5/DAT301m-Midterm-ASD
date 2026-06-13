@@ -1,0 +1,27 @@
+# Python/runtime noise
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local environments and editor state
+.venv/
+venv/
+env/
+.env
+.vscode/
+
+# DCASE datasets are downloaded separately and are too large for Git
+datasets/
+Datasets/
+
+# Large generated feature caches
+outputs/features/
+
+# Temporary render/cache folders
+outputs/docx_render/
+*.tmp
+*.log
+
+# OS files
+Thumbs.db
+desktop.ini

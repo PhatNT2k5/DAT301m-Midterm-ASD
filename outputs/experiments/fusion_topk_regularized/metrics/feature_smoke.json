@@ -1,0 +1,29 @@
+{
+  "file": "D:\\FPTU\\Ky_7\\DAT301m\\Midterm\\midterm\\datasets\\Development dataset\\fan\\train\\section_00_source_train_normal_0000_n_B.wav",
+  "audio_config": {
+    "sample_rate": 16000,
+    "target_seconds": 10.0,
+    "n_fft": 1024,
+    "hop_length": 512,
+    "n_mels": 128,
+    "n_mfcc": 40,
+    "target_frames": 320,
+    "feature_mode": "fusion",
+    "peak_normalize": false,
+    "trim_silence": false,
+    "trim_top_db": 30,
+    "mel_db_ref": "constant",
+    "mel_top_db": 80.0,
+    "pad_mode": "edge"
+  },
+  "shape": [
+    320,
+    128,
+    2
+  ],
+  "dtype": "float32",
+  "min": -255.761474609375,
+  "max": 92.17224884033203,
+  "mean": -9.792019844055176,
+  "std": 17.23008918762207
+}
