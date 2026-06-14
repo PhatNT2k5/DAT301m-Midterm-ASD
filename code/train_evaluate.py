@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from asd_baseline.config import AudioConfig, DATASETS_ROOT, DEVELOPMENT_MACHINES, OUTPUTS_ROOT, TrainConfig
 from asd_baseline.dataset_index import build_index, summarize_index, validate_dcase_layout
-from asd_baseline.features import FeatureNormalizer, extract_feature, extract_feature_batch
+from asd_baseline.features import FeatureNormalizer, extract_feature, extract_feature_batch, make_time_patches
 from asd_baseline.metrics import (
     auc_metrics,
     binary_labels,
@@ -24,9 +24,18 @@ from asd_baseline.metrics import (
     roc_points,
     score_summary,
 )
+from asd_baseline.scoring import (
+    aggregate_topk,
+    build_encoder,
+    build_scorer,
+    extract_latents,
+)
 
 
 NORMALIZER_MODE = "per_bin"
+RECON_SCORING = "recon"
+FULL_PIPELINE = "full_conv_ae"
+PATCH_PIPELINE = "patch_conv_ae"
 
 
 def _ensure_output_dirs() -> dict[str, Path]:
@@ -256,9 +265,15 @@ def _plot_domain_scores(predictions: pd.DataFrame, score_col: str, path: Path) -
     plt.close()
 
 
-def _plot_roc(y_true: np.ndarray, raw_scores: np.ndarray, norm_scores: np.ndarray, path: Path) -> None:
+def _plot_roc(
+    y_true: np.ndarray,
+    raw_scores: np.ndarray,
+    norm_scores: np.ndarray,
+    path: Path,
+    score_label: str = "MSE",
+) -> None:
     plt.figure(figsize=(5, 5))
-    for label, scores in [("raw MSE", raw_scores), ("normalized MSE", norm_scores)]:
+    for label, scores in [(f"raw {score_label}", raw_scores), (f"normalized {score_label}", norm_scores)]:
         fpr, tpr, _ = roc_points(y_true, scores)
         auc = auc_metrics(y_true, scores)["auc"]
         plt.plot(fpr, tpr, label=f"{label} AUC={auc:.3f}")
@@ -292,6 +307,99 @@ def _callbacks(train_cfg: TrainConfig):
     ]
 
 
+def _patch_error_values(x: np.ndarray, x_hat: np.ndarray, score_mode: str) -> np.ndarray:
+    if x.shape != x_hat.shape:
+        raise ValueError(f"x and x_hat must have the same shape, got {x.shape} and {x_hat.shape}")
+
+    err = np.square(x.astype(np.float32) - x_hat.astype(np.float32))
+
+    if score_mode in {"mean", "topk_time"}:
+        return np.mean(err, axis=(1, 2, 3)).astype(np.float32)
+
+    if score_mode == "mel_only":
+        if err.shape[-1] < 1:
+            raise ValueError("mel_only requires at least one channel")
+        return np.mean(err[..., 0], axis=(1, 2)).astype(np.float32)
+
+    if score_mode == "mfcc_only":
+        if err.shape[-1] < 2:
+            raise ValueError("mfcc_only requires fusion features with an MFCC channel")
+        return np.mean(err[..., 1], axis=(1, 2)).astype(np.float32)
+
+    raise ValueError(f"Unknown score mode: {score_mode}")
+
+
+def _aggregate_patch_scores(patch_errors: np.ndarray, score_mode: str, top_k_ratio: float) -> np.ndarray:
+    if patch_errors.ndim != 2:
+        raise ValueError(f"Expected patch error matrix with shape (N, P), got {patch_errors.shape}")
+
+    if score_mode == "topk_time":
+        if not 0.0 < top_k_ratio <= 1.0:
+            raise ValueError("top_k_ratio must be in (0, 1]")
+        k = max(1, int(np.ceil(patch_errors.shape[1] * top_k_ratio)))
+        topk = np.sort(patch_errors, axis=1)[:, -k:]
+        return np.mean(topk, axis=1).astype(np.float32)
+
+    return np.mean(patch_errors, axis=1).astype(np.float32)
+
+
+def _patch_reconstruction_scores(
+    model: Any,
+    x_patches: np.ndarray,
+    batch_size: int,
+    score_mode: str,
+    top_k_ratio: float,
+) -> np.ndarray:
+    if x_patches.ndim != 5:
+        raise ValueError(f"Expected patches with shape (N, P, T, F, C), got {x_patches.shape}")
+
+    n_clips, patches_per_clip = x_patches.shape[:2]
+    flat = x_patches.reshape((-1,) + tuple(x_patches.shape[2:]))
+    patch_errors = np.empty(flat.shape[0], dtype=np.float32)
+
+    for start in range(0, flat.shape[0], batch_size):
+        end = min(start + batch_size, flat.shape[0])
+        x_batch = flat[start:end]
+        x_hat = model.predict(x_batch, batch_size=batch_size, verbose=0)
+        patch_errors[start:end] = _patch_error_values(x_batch, x_hat, score_mode)
+
+    patch_errors = patch_errors.reshape(n_clips, patches_per_clip)
+    return _aggregate_patch_scores(patch_errors, score_mode, top_k_ratio)
+
+
+def _latent_patch_distances(
+    encoder: Any,
+    clip_patches: np.ndarray,
+    scorer: Any,
+    batch_size: int,
+) -> np.ndarray:
+    """Return per-patch latent distances reshaped to ``(N, P)``.
+
+    ``clip_patches`` has shape ``(N, P, T, F, C)``. The full-clip pipeline passes
+    ``P == 1`` so the result degrades to one distance per clip.
+    """
+
+    if clip_patches.ndim != 5:
+        raise ValueError(f"Expected patches with shape (N, P, T, F, C), got {clip_patches.shape}")
+    n_clips, patches_per_clip = clip_patches.shape[:2]
+    flat = clip_patches.reshape((-1,) + tuple(clip_patches.shape[2:]))
+    latents = extract_latents(encoder, flat, batch_size)
+    distances = scorer.score(latents)
+    return distances.reshape(n_clips, patches_per_clip)
+
+
+def _latent_clip_scores(
+    encoder: Any,
+    clip_patches: np.ndarray,
+    scorer: Any,
+    batch_size: int,
+    top_k_ratio: float,
+) -> np.ndarray:
+    distances = _latent_patch_distances(encoder, clip_patches, scorer, batch_size)
+    return aggregate_topk(distances, top_k_ratio)
+
+
+
 def _machine_slug(machine: str) -> str:
     return machine.replace(" ", "_")
 
@@ -311,9 +419,17 @@ def _dedupe_metrics(metrics: pd.DataFrame) -> pd.DataFrame:
             "machine_type",
             "train_files",
             "test_files",
+            "pipeline",
+            "patch_frames",
+            "patch_hop",
             "feature_mode",
             "score_mode",
+            "top_k_ratio",
             "model_variant",
+            "scoring",
+            "latent_pool",
+            "knn_k",
+            "cov_method",
             "peak_normalize",
             "mel_db_ref",
             "pad_mode",
@@ -381,7 +497,11 @@ def _archive_experiment_artifacts(
         for figure_path in dirs["figures"].glob(f"{machine_slug}_*.png"):
             _copy_if_exists(figure_path, experiment_dir / "figures")
 
-        for model_name in (f"{machine_slug}_autoencoder.keras", f"{machine_slug}_normalizer.npz"):
+        for model_name in (
+            f"{machine_slug}_autoencoder.keras",
+            f"{machine_slug}_normalizer.npz",
+            f"{machine_slug}_latent_scorer.npz",
+        ):
             _copy_if_exists(dirs["models"] / model_name, experiment_dir / "models")
 
         _copy_if_exists(
@@ -400,9 +520,16 @@ def run_machine(
     max_test: int | None,
     audio_cfg: AudioConfig,
     train_cfg: TrainConfig,
+    pipeline: str,
+    patch_frames: int,
+    patch_hop: int,
     score_mode: str,
     top_k_ratio: float,
     use_cache: bool,
+    scoring: str = RECON_SCORING,
+    latent_pool: str = "flatten",
+    knn_k: int = 5,
+    cov_method: str = "ledoit_wolf",
 ) -> dict[str, float | int | str]:
     import tensorflow as tf
     from asd_baseline.model import build_autoencoder, set_reproducible
@@ -429,11 +556,45 @@ def run_machine(
     x_test_raw = _load_or_extract_features(test_df, machine, "test", audio_cfg, dirs, use_cache)
     x_test = normalizer.transform(x_test_raw)
 
-    x_fit = x_train[fit_idx]
-    x_val = x_train[val_idx]
+    patches_per_clip = 0
+    effective_patch_frames = 0
+    effective_patch_hop = 0
+
+    if pipeline == FULL_PIPELINE:
+        x_fit = x_train[fit_idx]
+        x_val = x_train[val_idx]
+        model_input_shape = tuple(x_train.shape[1:])
+        fit_items = len(fit_idx)
+        val_items = len(val_idx)
+        patch_suffix = ""
+        patches_per_clip = 1
+        effective_patch_frames = int(x_train.shape[1])
+        effective_patch_hop = int(x_train.shape[1])
+        # Treat each clip as a single "patch" so latent scoring shares one path.
+        train_clip_patches = x_train[:, None, ...]
+        test_clip_patches = x_test[:, None, ...]
+    elif pipeline == PATCH_PIPELINE:
+        x_train_patches, patch_starts = make_time_patches(x_train, patch_frames, patch_hop)
+        x_test_patches, _ = make_time_patches(x_test, patch_frames, patch_hop)
+        model_input_shape = tuple(x_train_patches.shape[2:])
+        patches_per_clip = int(x_train_patches.shape[1])
+        effective_patch_frames = int(patch_frames)
+        effective_patch_hop = int(patch_hop)
+        x_fit = x_train_patches[fit_idx].reshape((-1,) + model_input_shape)
+        x_val = x_train_patches[val_idx].reshape((-1,) + model_input_shape)
+        fit_items = int(x_fit.shape[0])
+        val_items = int(x_val.shape[0])
+        patch_suffix = (
+            f", patch_frames={patch_frames}, patch_hop={patch_hop}, "
+            f"patches_per_clip={patches_per_clip}, patch_starts={patch_starts.tolist()}"
+        )
+        train_clip_patches = x_train_patches
+        test_clip_patches = x_test_patches
+    else:
+        raise ValueError(f"Unknown pipeline: {pipeline}")
 
     model = build_autoencoder(
-        input_shape=x_train.shape[1:],
+        input_shape=model_input_shape,
         learning_rate=train_cfg.learning_rate,
         variant=train_cfg.model_variant,
         weight_decay=train_cfg.weight_decay,
@@ -441,8 +602,8 @@ def run_machine(
     )
 
     print(
-        f"[{machine}] training model input_shape={x_train.shape[1:]}, "
-        f"fit={len(fit_idx)}, val={len(val_idx)}, score_mode={score_mode}"
+        f"[{machine}] training {pipeline} input_shape={model_input_shape}, "
+        f"fit={fit_items}, val={val_items}, score_mode={score_mode}, scoring={scoring}{patch_suffix}"
     )
     history = model.fit(
         x_fit,
@@ -455,20 +616,67 @@ def run_machine(
         shuffle=True,
     )
 
-    train_hat = model.predict(x_train, batch_size=train_cfg.batch_size, verbose=0)
-    test_hat = model.predict(x_test, batch_size=train_cfg.batch_size, verbose=0)
+    latent_dim = 0
+    effective_score_mode = score_mode
+    if scoring == RECON_SCORING:
+        if pipeline == FULL_PIPELINE:
+            train_hat = model.predict(x_train, batch_size=train_cfg.batch_size, verbose=0)
+            test_hat = model.predict(x_test, batch_size=train_cfg.batch_size, verbose=0)
+            train_scores = reconstruction_scores(x_train, train_hat, mode=score_mode, top_k_ratio=top_k_ratio)
+            raw_scores = reconstruction_scores(x_test, test_hat, mode=score_mode, top_k_ratio=top_k_ratio)
+        else:
+            train_scores = _patch_reconstruction_scores(
+                model,
+                x_train_patches,
+                train_cfg.batch_size,
+                score_mode,
+                top_k_ratio,
+            )
+            raw_scores = _patch_reconstruction_scores(
+                model,
+                x_test_patches,
+                train_cfg.batch_size,
+                score_mode,
+                top_k_ratio,
+            )
+    elif scoring in {"mahalanobis", "knn"}:
+        encoder = build_encoder(model, latent_pool=latent_pool)
+        scorer = build_scorer(scoring, knn_k=knn_k, cov_method=cov_method)
 
-    train_scores = reconstruction_scores(x_train, train_hat, mode=score_mode, top_k_ratio=top_k_ratio)
-    raw_scores = reconstruction_scores(x_test, test_hat, mode=score_mode, top_k_ratio=top_k_ratio)
+        fit_clip = train_clip_patches[fit_idx]
+        fit_flat = fit_clip.reshape((-1,) + tuple(fit_clip.shape[2:]))
+        fit_latents = extract_latents(encoder, fit_flat, train_cfg.batch_size)
+        latent_dim = int(fit_latents.shape[1])
+        scorer.fit(fit_latents)
+        print(
+            f"[{machine}] latent scoring={scoring} pool={latent_pool} "
+            f"latent_dim={latent_dim} reference_patches={fit_latents.shape[0]}"
+        )
+
+        train_scores = _latent_clip_scores(encoder, train_clip_patches, scorer, train_cfg.batch_size, top_k_ratio)
+        raw_scores = _latent_clip_scores(encoder, test_clip_patches, scorer, train_cfg.batch_size, top_k_ratio)
+        effective_score_mode = "latent_topk"
+    else:
+        raise ValueError(f"Unknown scoring backend: {scoring}")
     norm_scores = normalize_scores(raw_scores, train_scores)
     y_true = binary_labels(test_df["label"].tolist())
 
     predictions = test_df[["dataset", "machine_type", "section", "split", "domain", "label", "file_path"]].copy()
     predictions["raw_mse"] = raw_scores
     predictions["normalized_mse"] = norm_scores
-    predictions["score_mode"] = score_mode
+    predictions["score_mode"] = effective_score_mode
+    predictions["requested_score_mode"] = score_mode
     predictions["feature_mode"] = audio_cfg.feature_mode
     predictions["model_variant"] = train_cfg.model_variant
+    predictions["pipeline"] = pipeline
+    predictions["patch_frames"] = effective_patch_frames
+    predictions["patch_hop"] = effective_patch_hop
+    predictions["patches_per_clip"] = patches_per_clip
+    predictions["scoring"] = scoring
+    predictions["latent_pool"] = latent_pool if scoring != RECON_SCORING else ""
+    predictions["latent_dim"] = int(latent_dim)
+    predictions["knn_k"] = int(knn_k) if scoring == "knn" else 0
+    predictions["cov_method"] = cov_method if scoring == "mahalanobis" else ""
 
     raw_metrics = auc_metrics(y_true, raw_scores)
     norm_metrics = auc_metrics(y_true, norm_scores)
@@ -487,10 +695,20 @@ def run_machine(
         "target_train_files": target_train_count,
         "target_fit_files": target_fit_count,
         "epochs_ran": int(len(history.history["loss"])),
+        "pipeline": pipeline,
+        "patch_frames": effective_patch_frames,
+        "patch_hop": effective_patch_hop,
+        "patches_per_clip": patches_per_clip,
         "feature_mode": audio_cfg.feature_mode,
-        "score_mode": score_mode,
+        "score_mode": effective_score_mode,
+        "requested_score_mode": score_mode,
         "top_k_ratio": float(top_k_ratio),
         "model_variant": train_cfg.model_variant,
+        "scoring": scoring,
+        "latent_pool": latent_pool if scoring != RECON_SCORING else "",
+        "latent_dim": int(latent_dim),
+        "knn_k": int(knn_k) if scoring == "knn" else 0,
+        "cov_method": cov_method if scoring == "mahalanobis" else "",
         "normalizer_mode": NORMALIZER_MODE,
         "peak_normalize": str(audio_cfg.peak_normalize),
         "mel_db_ref": audio_cfg.mel_db_ref,
@@ -512,13 +730,25 @@ def run_machine(
     machine_slug = _machine_slug(machine)
     model.save(dirs["models"] / f"{machine_slug}_autoencoder.keras", include_optimizer=False)
     normalizer.save(dirs["models"] / f"{machine_slug}_normalizer.npz")
+    if scoring in {"mahalanobis", "knn"}:
+        scorer.save(dirs["models"] / f"{machine_slug}_latent_scorer.npz")
 
     run_config = {
         "machine_type": machine,
         "audio_config": asdict(audio_cfg),
         "train_config": asdict(train_cfg),
-        "score_mode": score_mode,
+        "pipeline": pipeline,
+        "patch_frames": effective_patch_frames,
+        "patch_hop": effective_patch_hop,
+        "patches_per_clip": patches_per_clip,
+        "score_mode": effective_score_mode,
+        "requested_score_mode": score_mode,
         "top_k_ratio": top_k_ratio,
+        "scoring": scoring,
+        "latent_pool": latent_pool,
+        "latent_dim": int(latent_dim),
+        "knn_k": knn_k,
+        "cov_method": cov_method,
         "normalizer_mode": NORMALIZER_MODE,
         "max_train": max_train,
         "max_test": max_test,
@@ -537,7 +767,8 @@ def run_machine(
     _plot_scores(predictions, "raw_mse", dirs["figures"] / f"{machine_slug}_score_distribution_raw.png")
     _plot_scores(predictions, "normalized_mse", dirs["figures"] / f"{machine_slug}_score_distribution_normalized.png")
     _plot_domain_scores(predictions, "raw_mse", dirs["figures"] / f"{machine_slug}_score_distribution_domain_raw.png")
-    _plot_roc(y_true, raw_scores, norm_scores, dirs["figures"] / f"{machine_slug}_roc.png")
+    score_label = "MSE" if scoring == RECON_SCORING else f"{scoring} distance"
+    _plot_roc(y_true, raw_scores, norm_scores, dirs["figures"] / f"{machine_slug}_roc.png", score_label)
 
     pd.DataFrame([result]).to_csv(dirs["metrics"] / f"{machine_slug}_metrics.csv", index=False)
     print(json.dumps(result, indent=2))
@@ -581,9 +812,16 @@ def run_development(args: argparse.Namespace) -> None:
             max_test=args.max_test,
             audio_cfg=audio_cfg,
             train_cfg=train_cfg,
+            pipeline=args.pipeline,
+            patch_frames=args.patch_frames,
+            patch_hop=args.patch_hop,
             score_mode=args.score_mode,
             top_k_ratio=args.top_k_ratio,
             use_cache=not args.no_cache,
+            scoring=args.scoring,
+            latent_pool=args.latent_pool,
+            knn_k=args.knn_k,
+            cov_method=args.cov_method,
         )
         for machine in machines
     ]
@@ -672,8 +910,39 @@ def parse_args() -> argparse.Namespace:
     run.add_argument("--weight-decay", type=float, default=1e-5)
     run.add_argument("--noise-std", type=float, default=0.03)
     run.add_argument("--model-variant", choices=["regularized", "lite"], default="regularized")
+    run.add_argument(
+        "--pipeline",
+        choices=[FULL_PIPELINE, PATCH_PIPELINE],
+        default=FULL_PIPELINE,
+        help="full_conv_ae keeps the original full-clip CAE; patch_conv_ae trains/scoring on overlapping time patches.",
+    )
+    run.add_argument("--patch-frames", type=int, default=64, help="Time frames per patch for patch_conv_ae")
+    run.add_argument("--patch-hop", type=int, default=32, help="Hop size in frames for patch_conv_ae")
     run.add_argument("--score-mode", choices=["mean", "topk_time", "mel_only", "mfcc_only"], default="mean")
     run.add_argument("--top-k-ratio", type=float, default=0.1)
+    run.add_argument(
+        "--scoring",
+        choices=[RECON_SCORING, "mahalanobis", "knn"],
+        default=RECON_SCORING,
+        help=(
+            "recon uses reconstruction error (default, unchanged). mahalanobis/knn use the "
+            "trained AE as a feature extractor and score patch/clip latent distance to normal "
+            "training latents, aggregated with top-k pooling."
+        ),
+    )
+    run.add_argument(
+        "--latent-pool",
+        choices=["flatten", "gap"],
+        default="flatten",
+        help="How to flatten the bottleneck grid into a latent vector for mahalanobis/knn.",
+    )
+    run.add_argument("--knn-k", type=int, default=5, help="Neighbours for --scoring knn")
+    run.add_argument(
+        "--cov-method",
+        choices=["ledoit_wolf", "empirical"],
+        default="ledoit_wolf",
+        help="Covariance estimator for --scoring mahalanobis",
+    )
     run.add_argument("--no-cache", action="store_true", help="Disable feature caching")
     run.add_argument("--overwrite-metrics", action="store_true", help="Replace development_metrics.csv instead of appending")
     run.add_argument(

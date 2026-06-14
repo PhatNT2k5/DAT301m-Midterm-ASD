@@ -170,11 +170,51 @@ conda activate ky7env
 python -u code\train_evaluate.py run-development --machines bearing fan gearbox slider ToyCar ToyTrain valve --epochs 60 --batch-size 96 --score-mode topk_time --top-k-ratio 0.1 --overwrite-metrics --experiment-name fusion_topk_regularized
 ```
 
+Patch-based Conv2D autoencoder experiment:
+
+```powershell
+conda activate tf-dml
+python -u code\train_evaluate.py run-development --machines bearing fan gearbox slider ToyCar ToyTrain valve --pipeline patch_conv_ae --patch-frames 64 --patch-hop 32 --feature-mode logmel --score-mode topk_time --top-k-ratio 0.1 --epochs 60 --batch-size 128 --overwrite-metrics --experiment-name patch_logmel_topk
+```
+
+This keeps the original full-clip pipeline available, but trains the autoencoder on overlapping time patches. Each 10-second clip with 320 frames becomes 9 patches of shape `(64, 128, C)`, and `topk_time` scores a file by the highest-error patches instead of averaging the whole clip.
+
+### Latent-distance scoring (Mahalanobis / KNN)
+
+Reconstruction error barely separates normal from anomaly on this task because
+the autoencoder reconstructs anomalies almost as well as normals. The
+`--scoring` option keeps the same Conv2D autoencoder but uses it as a *feature
+extractor*: it reads the bottleneck latent of each patch and scores the patch by
+its distance to the distribution of normal training latents, then aggregates per
+clip with top-k pooling.
+
+```powershell
+# Patch Conv2D AE + Mahalanobis latent distance (log-mel)
+conda activate ky7env
+python -u code\train_evaluate.py run-development --machines bearing fan gearbox slider ToyCar ToyTrain valve --pipeline patch_conv_ae --feature-mode logmel --scoring mahalanobis --top-k-ratio 0.1 --epochs 60 --batch-size 128 --overwrite-metrics --experiment-name patch_logmel_maha
+
+# Patch Conv2D AE + Mahalanobis latent distance (fusion)
+python -u code\train_evaluate.py run-development --machines bearing fan gearbox slider ToyCar ToyTrain valve --pipeline patch_conv_ae --feature-mode fusion --scoring mahalanobis --top-k-ratio 0.1 --epochs 60 --batch-size 128 --overwrite-metrics --experiment-name patch_fusion_maha
+
+# Patch Conv2D AE + KNN latent distance (robust when target normals are scarce)
+python -u code\train_evaluate.py run-development --machines bearing fan gearbox slider ToyCar ToyTrain valve --pipeline patch_conv_ae --feature-mode fusion --scoring knn --knn-k 5 --top-k-ratio 0.1 --epochs 60 --batch-size 128 --overwrite-metrics --experiment-name patch_fusion_knn
+```
+
+`--scoring recon` (default) leaves the reconstruction-error behaviour unchanged,
+so all earlier commands still reproduce the same numbers.
+
 Useful CLI options:
 
 ```text
+--pipeline full_conv_ae | patch_conv_ae
+--patch-frames N
+--patch-hop N
 --feature-mode fusion | logmel | mfcc
 --score-mode mean | topk_time | mel_only | mfcc_only
+--scoring recon | mahalanobis | knn
+--latent-pool flatten | gap
+--knn-k N
+--cov-method ledoit_wolf | empirical
 --model-variant regularized | lite
 --max-train N
 --max-test N

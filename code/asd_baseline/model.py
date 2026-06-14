@@ -7,6 +7,11 @@ import numpy as np
 import tensorflow as tf
 
 
+# Names of the bottleneck layers exposed by the autoencoder variants. Latent
+# scoring backends look these up to build an encoder sub-model.
+BOTTLENECK_LAYER_NAMES = ("bottleneck", "latent_grid")
+
+
 def set_reproducible(seed: int) -> None:
     os.environ.setdefault("PYTHONHASHSEED", str(seed))
     random.seed(seed)

@@ -195,3 +195,40 @@ def extract_feature_batch(paths: Iterable[str | Path], cfg: AudioConfig) -> np.n
     if not paths:
         raise ValueError("Cannot extract features from an empty path list")
     return np.stack([extract_feature(path, cfg) for path in paths], axis=0).astype(np.float32)
+
+
+def make_time_patches(
+    x: np.ndarray,
+    patch_frames: int = 64,
+    hop_frames: int = 32,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Split a feature batch into overlapping time patches.
+
+    Args:
+        x: Feature batch with shape (N, T, F, C).
+        patch_frames: Number of time frames per patch.
+        hop_frames: Step size between consecutive patches.
+
+    Returns:
+        patches: Shape (N, P, patch_frames, F, C).
+        starts: Start frame index for each of the P patches.
+    """
+
+    if x.ndim != 4:
+        raise ValueError(f"Expected feature batch with shape (N, T, F, C), got {x.shape}")
+    if patch_frames <= 0:
+        raise ValueError("patch_frames must be positive")
+    if hop_frames <= 0:
+        raise ValueError("hop_frames must be positive")
+
+    total_frames = x.shape[1]
+    if patch_frames > total_frames:
+        raise ValueError(f"patch_frames={patch_frames} cannot exceed total frames={total_frames}")
+
+    starts = list(range(0, total_frames - patch_frames + 1, hop_frames))
+    last_start = total_frames - patch_frames
+    if not starts or starts[-1] != last_start:
+        starts.append(last_start)
+
+    patches = np.stack([x[:, start : start + patch_frames, :, :] for start in starts], axis=1)
+    return patches.astype(np.float32), np.array(starts, dtype=np.int32)
