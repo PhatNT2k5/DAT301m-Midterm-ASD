@@ -1,0 +1,6 @@
+experiment,experiment_label,role,machines,mean_auc,mean_pauc,mean_omega,min_auc,max_auc
+patch_logmel_maha,Extension: Patch Log-Mel + latent Mahalanobis,Exploratory extension,7,0.5451428571428572,0.5157894736842106,0.536955665587868,0.4899,0.5791000000000001
+logmel_only,Ablation: Log-Mel only + recon MSE,Feature ablation,7,0.5093071428571428,0.5119548872180452,0.5095717058055088,0.40165,0.5704
+fusion_mean_regularized,Core proposal: Fusion + recon MSE,Core proposal,7,0.5059714285714286,0.5056390977443609,0.49895948039087384,0.3319,0.5462
+mfcc_only,Ablation: MFCC only + recon MSE,Feature ablation,7,0.5025785714285714,0.497593984962406,0.495858401011859,0.3543,0.5592
+fusion_topk_regularized,Recon ablation: Fusion + top-k MSE,Proposal-side ablation,7,0.4989857142857143,0.5130827067669173,0.48853885842217365,0.2464,0.5809

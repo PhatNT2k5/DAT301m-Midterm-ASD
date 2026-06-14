@@ -1,0 +1,82 @@
+dataset,machine_type,split,domain,label,count
+Additional training dataset,AutoTrash,supplemental,unknown,machine,100
+Additional training dataset,AutoTrash,train,source,normal,990
+Additional training dataset,AutoTrash,train,target,normal,10
+Additional training dataset,BandSealer,supplemental,unknown,noise,100
+Additional training dataset,BandSealer,train,source,normal,990
+Additional training dataset,BandSealer,train,target,normal,10
+Additional training dataset,CoffeeGrinder,supplemental,unknown,noise,100
+Additional training dataset,CoffeeGrinder,train,source,normal,990
+Additional training dataset,CoffeeGrinder,train,target,normal,10
+Additional training dataset,HomeCamera,supplemental,unknown,noise,100
+Additional training dataset,HomeCamera,train,source,normal,990
+Additional training dataset,HomeCamera,train,target,normal,10
+Additional training dataset,Polisher,supplemental,unknown,noise,100
+Additional training dataset,Polisher,train,source,normal,990
+Additional training dataset,Polisher,train,target,normal,10
+Additional training dataset,ScrewFeeder,supplemental,source,machine,100
+Additional training dataset,ScrewFeeder,train,source,normal,990
+Additional training dataset,ScrewFeeder,train,target,normal,10
+Additional training dataset,ToyPet,supplemental,unknown,machine,100
+Additional training dataset,ToyPet,train,source,normal,990
+Additional training dataset,ToyPet,train,target,normal,10
+Additional training dataset,ToyRCCar,supplemental,unknown,noise,100
+Additional training dataset,ToyRCCar,train,source,normal,990
+Additional training dataset,ToyRCCar,train,target,normal,10
+Development dataset,ToyCar,supplemental,source,machine,100
+Development dataset,ToyCar,test,source,anomaly,50
+Development dataset,ToyCar,test,source,normal,50
+Development dataset,ToyCar,test,target,anomaly,50
+Development dataset,ToyCar,test,target,normal,50
+Development dataset,ToyCar,train,source,normal,990
+Development dataset,ToyCar,train,target,normal,10
+Development dataset,ToyTrain,supplemental,unknown,noise,100
+Development dataset,ToyTrain,test,source,anomaly,50
+Development dataset,ToyTrain,test,source,normal,50
+Development dataset,ToyTrain,test,target,anomaly,50
+Development dataset,ToyTrain,test,target,normal,50
+Development dataset,ToyTrain,train,source,normal,990
+Development dataset,ToyTrain,train,target,normal,10
+Development dataset,bearing,supplemental,source,machine,100
+Development dataset,bearing,test,source,anomaly,50
+Development dataset,bearing,test,source,normal,50
+Development dataset,bearing,test,target,anomaly,50
+Development dataset,bearing,test,target,normal,50
+Development dataset,bearing,train,source,normal,990
+Development dataset,bearing,train,target,normal,10
+Development dataset,fan,supplemental,unknown,noise,100
+Development dataset,fan,test,source,anomaly,50
+Development dataset,fan,test,source,normal,50
+Development dataset,fan,test,target,anomaly,50
+Development dataset,fan,test,target,normal,50
+Development dataset,fan,train,source,normal,990
+Development dataset,fan,train,target,normal,10
+Development dataset,gearbox,supplemental,unknown,noise,100
+Development dataset,gearbox,test,source,anomaly,50
+Development dataset,gearbox,test,source,normal,50
+Development dataset,gearbox,test,target,anomaly,50
+Development dataset,gearbox,test,target,normal,50
+Development dataset,gearbox,train,source,normal,990
+Development dataset,gearbox,train,target,normal,10
+Development dataset,slider,supplemental,unknown,noise,100
+Development dataset,slider,test,source,anomaly,50
+Development dataset,slider,test,source,normal,50
+Development dataset,slider,test,target,anomaly,50
+Development dataset,slider,test,target,normal,50
+Development dataset,slider,train,source,normal,990
+Development dataset,slider,train,target,normal,10
+Development dataset,valve,supplemental,source,machine,100
+Development dataset,valve,test,source,anomaly,50
+Development dataset,valve,test,source,normal,50
+Development dataset,valve,test,target,anomaly,50
+Development dataset,valve,test,target,normal,50
+Development dataset,valve,train,source,normal,990
+Development dataset,valve,train,target,normal,10
+Evaluation dataset,AutoTrash,test,unknown,unknown,200
+Evaluation dataset,BandSealer,test,unknown,unknown,200
+Evaluation dataset,CoffeeGrinder,test,unknown,unknown,200
+Evaluation dataset,HomeCamera,test,unknown,unknown,200
+Evaluation dataset,Polisher,test,unknown,unknown,200
+Evaluation dataset,ScrewFeeder,test,unknown,unknown,200
+Evaluation dataset,ToyPet,test,unknown,unknown,200
+Evaluation dataset,ToyRCCar,test,unknown,unknown,200
