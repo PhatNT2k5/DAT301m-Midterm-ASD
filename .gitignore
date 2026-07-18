@@ -8,6 +8,7 @@ __pycache__/
 venv/
 env/
 .env
+.codegraph/
 .vscode/
 
 # DCASE datasets are downloaded separately and are too large for Git
@@ -16,6 +17,11 @@ Datasets/
 
 # Large generated feature caches
 outputs/features/
+outputs/next_step/checkpoints/
+outputs/next_step/embeddings/
+outputs/next_step/memory_banks/
+downloads/
+*.part
 
 # Temporary render/cache folders
 outputs/docx_render/
@@ -25,3 +31,15 @@ outputs/docx_render/
 # OS files
 Thumbs.db
 desktop.ini
+
+# Ignore PDF and PPTX files
+*.pdf
+*.pptx
+*.txt
+
+# Ignore all .md files everywhere
+**/*.md
+
+# Do not ignore readme.md / README.md files
+!**/[Rr][Ee][Aa][Dd][Mm][Ee].[Mm][Dd]
+!requirements.txt

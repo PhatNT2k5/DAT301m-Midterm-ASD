@@ -1,0 +1,117 @@
+{
+  "best_config": {
+    "calibration": {
+      "folds": 5,
+      "minimum_scale": 1e-06,
+      "shrinkage_strength": 20.0,
+      "threshold_quantile": 0.99
+    },
+    "knn_ensemble_weight": 0.25,
+    "knn_k": 3,
+    "local_global_local_weight": 0.75,
+    "local_top_k_ratio": 0.33,
+    "pca_dim": 256,
+    "representation_mode": "global",
+    "seed": 42
+  },
+  "config_id": "81852729c69c0fcf",
+  "effective_pca_dims": {
+    "ToyCar": {
+      "global": 256
+    },
+    "ToyTrain": {
+      "global": 256
+    },
+    "bearing": {
+      "global": 256
+    },
+    "fan": {
+      "global": 256
+    },
+    "gearbox": {
+      "global": 256
+    },
+    "slider": {
+      "global": 256
+    },
+    "valve": {
+      "global": 256
+    }
+  },
+  "official_omega": 0.5710234169433314,
+  "provenance": {
+    "details": {
+      "audio": {
+        "fmax": 8000,
+        "fmin": 50,
+        "hop_size": 160,
+        "include_global": true,
+        "local_hop_seconds": 1.0,
+        "local_window_seconds": 2.0,
+        "mel_bins": 64,
+        "mono": true,
+        "peak_normalize": false,
+        "sample_rate": 16000,
+        "trim_silence": false,
+        "window_size": 512
+      },
+      "checkpoint": {
+        "md5": "362fc5ff18f1d6ad2f6d464b45893f2c",
+        "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth",
+        "sha256": "e2ee543a27919542c2ea03eabaa70b24dcd4e6c8e05621de6b67a94e4c5058e6",
+        "size": 358668570,
+        "url": "https://zenodo.org/records/3987831/files/Cnn14_16k_mAP%3D0.438.pth?download=1"
+      },
+      "runtime": {
+        "amp_effective": true,
+        "amp_requested": true,
+        "batch_size": "auto",
+        "device_requested": "cuda",
+        "device_resolved": "cuda"
+      },
+      "source_tree_sha256": "b8d76c4af1a9640bd8536210b302b1437d224d6e782f993a747e010ab84baf7f"
+    },
+    "execution_context_id": "15a8ad31eb2d3f6f22e7d5e78b944f5fe0ec481ae5d05a6cf7e31e43182c3913"
+  },
+  "status": "complete",
+  "systems": [
+    {
+      "official_omega": 0.4828323931946283,
+      "system": "Midterm fusion reconstruction"
+    },
+    {
+      "official_omega": 0.5185358364545262,
+      "system": "Patch Log-Mel AE latent Mahalanobis"
+    },
+    {
+      "mean_pauc": 0.5093233082706766,
+      "mean_source_auc": 0.47978571428571426,
+      "mean_target_auc": 0.6381571428571429,
+      "official_omega": 0.5129106609460358,
+      "system": "PANNs kNN"
+    },
+    {
+      "mean_pauc": 0.5442857142857143,
+      "mean_source_auc": 0.6701428571428572,
+      "mean_target_auc": 0.5519571428571429,
+      "official_omega": 0.5637483014985133,
+      "system": "PANNs Mahalanobis"
+    },
+    {
+      "mean_pauc": 0.5351127819548872,
+      "mean_source_auc": 0.6294285714285713,
+      "mean_target_auc": 0.5870142857142857,
+      "official_omega": 0.5710234169433314,
+      "system": "PANNs rank ensemble"
+    }
+  ],
+  "thresholds": {
+    "ToyCar": 0.931037493944168,
+    "ToyTrain": 0.9400174975395202,
+    "bearing": 0.9685025179386139,
+    "fan": 0.9755374878644942,
+    "gearbox": 0.9667500257492065,
+    "slider": 0.9697574871778488,
+    "valve": 0.97126249730587
+  }
+}

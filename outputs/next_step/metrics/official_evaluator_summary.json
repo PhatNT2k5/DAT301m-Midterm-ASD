@@ -1,0 +1,10 @@
+{
+  "evaluator_root": "/home/fod/mon_hoc/DAT/dcase2025_task2_evaluator",
+  "evaluator_script_sha256": "5ce064f9a1a1e8bb3d1812aaa771e373cbef701d2e2f7dab09ac7dea8016f7d8",
+  "prediction_manifest_sha256": "fd8b6e60769baa5756fc383516f5c7a1543e17cb7a5d318bd51c882d65cf90c7",
+  "result_directory": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/evaluator_results/fd8b6e60769baa57_1784375332574279618",
+  "result_files": [
+    "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/evaluator_results/fd8b6e60769baa57_1784375332574279618/panns_next_step_result.csv"
+  ],
+  "status": "complete"
+}

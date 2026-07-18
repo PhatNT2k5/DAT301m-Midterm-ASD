@@ -1,0 +1,12 @@
+numpy
+pandas
+scikit-learn
+scipy
+librosa
+soundfile
+tqdm
+requests
+matplotlib
+PyYAML
+psutil
+pytest

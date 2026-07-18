@@ -1,0 +1,177 @@
+{
+  "best_config": {
+    "calibration": {
+      "folds": 5,
+      "minimum_scale": 1e-06,
+      "shrinkage_strength": 20.0,
+      "threshold_quantile": 0.99
+    },
+    "knn_ensemble_weight": 0.25,
+    "knn_k": 3,
+    "local_global_local_weight": 0.75,
+    "local_top_k_ratio": 0.33,
+    "pca_dim": 256,
+    "representation_mode": "global",
+    "seed": 42
+  },
+  "config_id": "81852729c69c0fcf",
+  "effective_pca_dims": {
+    "AutoTrash": {
+      "global": 256
+    },
+    "BandSealer": {
+      "global": 256
+    },
+    "CoffeeGrinder": {
+      "global": 256
+    },
+    "HomeCamera": {
+      "global": 256
+    },
+    "Polisher": {
+      "global": 256
+    },
+    "ScrewFeeder": {
+      "global": 256
+    },
+    "ToyPet": {
+      "global": 256
+    },
+    "ToyRCCar": {
+      "global": 256
+    }
+  },
+  "ground_truth_used": false,
+  "machines": [
+    "AutoTrash",
+    "BandSealer",
+    "CoffeeGrinder",
+    "HomeCamera",
+    "Polisher",
+    "ScrewFeeder",
+    "ToyPet",
+    "ToyRCCar"
+  ],
+  "official_file_count": 16,
+  "prediction_count": 1600,
+  "prediction_manifest": {
+    "files": [
+      {
+        "name": "anomaly_score_AutoTrash_section_00_test.csv",
+        "sha256": "41e9148ad0e07307f0bc52288de5f9236aa76ca5b17a9b3e1725378231caf41c",
+        "size": 7821
+      },
+      {
+        "name": "anomaly_score_BandSealer_section_00_test.csv",
+        "sha256": "66e99868af2840aae458051508ab6fb56898a72fdd75317344d5f13722d5f703",
+        "size": 7874
+      },
+      {
+        "name": "anomaly_score_CoffeeGrinder_section_00_test.csv",
+        "sha256": "2f730b8f1ffadaabf06e14952fb365e6e1f806ba9cfb41ee998c6cec338a949d",
+        "size": 7844
+      },
+      {
+        "name": "anomaly_score_HomeCamera_section_00_test.csv",
+        "sha256": "7ea479bcca421c2877c80aee4410bdfd340816cef91b3658bf0ce5690d14f6ff",
+        "size": 7859
+      },
+      {
+        "name": "anomaly_score_Polisher_section_00_test.csv",
+        "sha256": "7d7d7ada7c88ecdd1ffc045ad28b3b07b0b28828592631323ab550c71f6cf696",
+        "size": 7793
+      },
+      {
+        "name": "anomaly_score_ScrewFeeder_section_00_test.csv",
+        "sha256": "07ee23cc4e98ce3bb81316d73f28e594cb0e3ca5e778b703feb1e1fc76a143bb",
+        "size": 7841
+      },
+      {
+        "name": "anomaly_score_ToyPet_section_00_test.csv",
+        "sha256": "04512644330eea755640bf5503447532adf93790ffb1c00a19905503c3e56616",
+        "size": 7805
+      },
+      {
+        "name": "anomaly_score_ToyRCCar_section_00_test.csv",
+        "sha256": "9bdbb6c2fda1f13affc0ce52b6da6b668a012a84a1f5f4fe4b6c82d462fcf555",
+        "size": 7859
+      },
+      {
+        "name": "decision_result_AutoTrash_section_00_test.csv",
+        "sha256": "9d92eea2a85231d4c111d0e01d61ca1287fd6ce7fbebaf9477577ed61ced37af",
+        "size": 4400
+      },
+      {
+        "name": "decision_result_BandSealer_section_00_test.csv",
+        "sha256": "de2556671d1ee2a869d3c00030ad0881516fdd194f6c4d4354fc56622acf2cb5",
+        "size": 4400
+      },
+      {
+        "name": "decision_result_CoffeeGrinder_section_00_test.csv",
+        "sha256": "6efcc020c6b36ba36c6980f33a63e6fc37a79780a9e7d93f9ce9dd77189645b1",
+        "size": 4400
+      },
+      {
+        "name": "decision_result_HomeCamera_section_00_test.csv",
+        "sha256": "8f6f147f67ae0659798b911cdde8c1b7791b94f0f8994920834bef763b2939ae",
+        "size": 4400
+      },
+      {
+        "name": "decision_result_Polisher_section_00_test.csv",
+        "sha256": "af8507003faa2a3e51af618c2fcd8225b02b6e08b31c786e5c29bf5b42e579e2",
+        "size": 4400
+      },
+      {
+        "name": "decision_result_ScrewFeeder_section_00_test.csv",
+        "sha256": "9d92eea2a85231d4c111d0e01d61ca1287fd6ce7fbebaf9477577ed61ced37af",
+        "size": 4400
+      },
+      {
+        "name": "decision_result_ToyPet_section_00_test.csv",
+        "sha256": "fd478758e0daa2522cb92dda8fab69ec970ccb9111d4cd158db77c0ca5a4c5bc",
+        "size": 4400
+      },
+      {
+        "name": "decision_result_ToyRCCar_section_00_test.csv",
+        "sha256": "f3bae3fbc246469b44d2b7de490c818597116a6a3ff797372a208a08b777432e",
+        "size": 4400
+      }
+    ],
+    "status": "frozen"
+  },
+  "provenance": {
+    "details": {
+      "audio": {
+        "fmax": 8000,
+        "fmin": 50,
+        "hop_size": 160,
+        "include_global": true,
+        "local_hop_seconds": 1.0,
+        "local_window_seconds": 2.0,
+        "mel_bins": 64,
+        "mono": true,
+        "peak_normalize": false,
+        "sample_rate": 16000,
+        "trim_silence": false,
+        "window_size": 512
+      },
+      "checkpoint": {
+        "md5": "362fc5ff18f1d6ad2f6d464b45893f2c",
+        "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth",
+        "sha256": "e2ee543a27919542c2ea03eabaa70b24dcd4e6c8e05621de6b67a94e4c5058e6",
+        "size": 358668570,
+        "url": "https://zenodo.org/records/3987831/files/Cnn14_16k_mAP%3D0.438.pth?download=1"
+      },
+      "runtime": {
+        "amp_effective": true,
+        "amp_requested": true,
+        "batch_size": "auto",
+        "device_requested": "cuda",
+        "device_resolved": "cuda"
+      },
+      "source_tree_sha256": "b8d76c4af1a9640bd8536210b302b1437d224d6e782f993a747e010ab84baf7f"
+    },
+    "execution_context_id": "15a8ad31eb2d3f6f22e7d5e78b944f5fe0ec481ae5d05a6cf7e31e43182c3913"
+  },
+  "status": "predictions_frozen"
+}

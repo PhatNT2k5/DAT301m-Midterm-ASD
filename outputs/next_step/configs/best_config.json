@@ -1,0 +1,27 @@
+{
+  "best_config": {
+    "calibration": {
+      "folds": 5,
+      "minimum_scale": 1e-06,
+      "shrinkage_strength": 20.0,
+      "threshold_quantile": 0.99
+    },
+    "config_id": "81852729c69c0fcf",
+    "knn_ensemble_weight": 0.25,
+    "knn_k": 3,
+    "local_global_local_weight": 0.75,
+    "local_top_k_ratio": 0.33,
+    "pca_dim": 256,
+    "representation_mode": "global",
+    "search_candidate_id": "58ebd38e8edc27d1",
+    "seed": 42
+  },
+  "development_metrics": {
+    "mean_pauc": 0.5351127819548872,
+    "official_omega": 0.5710234169433314,
+    "worst_machine_component": 0.41960000000000003
+  },
+  "global_for_all_machines": true,
+  "search_context_id": "1e4f4a851b48c9038e43e00fddd65561b7efed6689ca89b0480fa713fdea82fc",
+  "selection_metric": "official_omega"
+}

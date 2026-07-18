@@ -27,7 +27,10 @@ from typing import Any
 
 import numpy as np
 
-from .model import BOTTLENECK_LAYER_NAMES
+# Keep CLI parsing and dataset-only commands independent from TensorFlow.  The
+# model module defines the same stable public layer names, but importing it here
+# eagerly initialized TensorFlow even for ``train_evaluate.py --help``.
+BOTTLENECK_LAYER_NAMES = ("bottleneck", "latent_grid")
 
 
 def build_encoder(model: Any, latent_pool: str = "flatten") -> Any:
