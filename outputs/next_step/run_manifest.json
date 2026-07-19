@@ -1,0 +1,249 @@
+{
+  "best_config": {
+    "calibration": {
+      "folds": 5,
+      "minimum_scale": 1e-06,
+      "shrinkage_strength": 20.0,
+      "threshold_quantile": 0.99
+    },
+    "config_id": "81852729c69c0fcf",
+    "knn_ensemble_weight": 0.25,
+    "knn_k": 3,
+    "local_global_local_weight": 0.75,
+    "local_top_k_ratio": 0.33,
+    "pca_dim": 256,
+    "representation_mode": "global",
+    "seed": 42
+  },
+  "checkpoint": {
+    "md5": "362fc5ff18f1d6ad2f6d464b45893f2c",
+    "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth",
+    "sha256": "e2ee543a27919542c2ea03eabaa70b24dcd4e6c8e05621de6b67a94e4c5058e6",
+    "size": 358668570,
+    "url": "https://zenodo.org/records/3987831/files/Cnn14_16k_mAP%3D0.438.pth?download=1",
+    "verified_at": "2026-07-18T11:38:57.921745+00:00"
+  },
+  "cuda_version": "13.0",
+  "dataset": {
+    "exists": true,
+    "root": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets",
+    "splits": {
+      "additional": {
+        "exists": true,
+        "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets/Additional training dataset",
+        "wav_count": 8800
+      },
+      "development": {
+        "exists": true,
+        "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets/Development dataset",
+        "wav_count": 9100
+      },
+      "evaluation": {
+        "exists": true,
+        "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets/Evaluation dataset",
+        "wav_count": 1600
+      }
+    },
+    "total_wav_count": 19500
+  },
+  "dataset_record_ids": {
+    "additional": "15392814",
+    "development": "15097779",
+    "evaluation": "15519362"
+  },
+  "elapsed_seconds_by_stage": {
+    "checkpoint": 0.6,
+    "dataset": 0.246,
+    "development_final": 98.692,
+    "development_search": 5504.846,
+    "evaluation_prediction": 246.045
+  },
+  "environment": {
+    "checkpoint": {
+      "exists": true,
+      "metadata": {
+        "md5": "362fc5ff18f1d6ad2f6d464b45893f2c",
+        "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth",
+        "sha256": "e2ee543a27919542c2ea03eabaa70b24dcd4e6c8e05621de6b67a94e4c5058e6",
+        "size": 358668570,
+        "url": "https://zenodo.org/records/3987831/files/Cnn14_16k_mAP%3D0.438.pth?download=1",
+        "verified_at": "2026-07-18T11:20:48.760016+00:00"
+      },
+      "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth",
+      "size": 358668570,
+      "verified": false
+    },
+    "dataset": {
+      "exists": true,
+      "root": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets",
+      "splits": {
+        "additional": {
+          "exists": true,
+          "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets/Additional training dataset",
+          "wav_count": 8800
+        },
+        "development": {
+          "exists": true,
+          "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets/Development dataset",
+          "wav_count": 9100
+        },
+        "evaluation": {
+          "exists": true,
+          "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets/Evaluation dataset",
+          "wav_count": 1600
+        }
+      },
+      "total_wav_count": 19500
+    },
+    "memory": {
+      "available": true,
+      "available_bytes": 9660366848,
+      "available_gib": 8.997,
+      "total_bytes": 15968739328,
+      "total_gib": 14.872
+    },
+    "packages": {
+      "PyYAML": {
+        "available": true,
+        "version": "6.0.3"
+      },
+      "librosa": {
+        "available": true,
+        "version": "0.11.0"
+      },
+      "matplotlib": {
+        "available": true,
+        "version": "3.11.0"
+      },
+      "numpy": {
+        "available": true,
+        "version": "2.4.6"
+      },
+      "pandas": {
+        "available": true,
+        "version": "3.0.3"
+      },
+      "psutil": {
+        "available": true,
+        "version": "7.2.2"
+      },
+      "pytest": {
+        "available": true,
+        "version": "9.1.1"
+      },
+      "requests": {
+        "available": true,
+        "version": "2.34.2"
+      },
+      "scikit-learn": {
+        "available": true,
+        "version": "1.9.0"
+      },
+      "scipy": {
+        "available": true,
+        "version": "1.17.1"
+      },
+      "soundfile": {
+        "available": true,
+        "version": "0.14.0"
+      },
+      "torch": {
+        "available": true,
+        "version": "2.12.1"
+      },
+      "torchaudio": {
+        "available": true,
+        "version": "2.11.0"
+      },
+      "tqdm": {
+        "available": true,
+        "version": "4.68.3"
+      }
+    },
+    "platform": {
+      "machine": "x86_64",
+      "release": "7.0.0-28-generic",
+      "system": "Linux"
+    },
+    "python": {
+      "executable": "/home/fod/miniconda3/envs/torch/bin/python",
+      "implementation": "CPython",
+      "version": "3.11.15"
+    },
+    "torch": {
+      "available": true,
+      "cuda_available": false,
+      "cuda_version": "13.0",
+      "cudnn_version": 92000,
+      "gpus": [],
+      "version": "2.12.1+cu130"
+    }
+  },
+  "execution_provenance": {
+    "details": {
+      "audio": {
+        "fmax": 8000,
+        "fmin": 50,
+        "hop_size": 160,
+        "include_global": true,
+        "local_hop_seconds": 1.0,
+        "local_window_seconds": 2.0,
+        "mel_bins": 64,
+        "mono": true,
+        "peak_normalize": false,
+        "sample_rate": 16000,
+        "trim_silence": false,
+        "window_size": 512
+      },
+      "checkpoint": {
+        "md5": "362fc5ff18f1d6ad2f6d464b45893f2c",
+        "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth",
+        "sha256": "e2ee543a27919542c2ea03eabaa70b24dcd4e6c8e05621de6b67a94e4c5058e6",
+        "size": 358668570,
+        "url": "https://zenodo.org/records/3987831/files/Cnn14_16k_mAP%3D0.438.pth?download=1"
+      },
+      "runtime": {
+        "amp_effective": true,
+        "amp_requested": true,
+        "batch_size": "auto",
+        "device_requested": "cuda",
+        "device_resolved": "cuda"
+      },
+      "source_tree_sha256": "b8d76c4af1a9640bd8536210b302b1437d224d6e782f993a747e010ab84baf7f"
+    },
+    "execution_context_id": "15a8ad31eb2d3f6f22e7d5e78b944f5fe0ec481ae5d05a6cf7e31e43182c3913"
+  },
+  "final_summary": {
+    "best_config_id": "81852729c69c0fcf",
+    "development_summary": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/metrics/development_summary.json",
+    "evaluation_summary": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/metrics/evaluation_summary.json",
+    "execution_context_id": "15a8ad31eb2d3f6f22e7d5e78b944f5fe0ec481ae5d05a6cf7e31e43182c3913",
+    "run_manifest": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/run_manifest.json",
+    "search_context_id": "1e4f4a851b48c9038e43e00fddd65561b7efed6689ca89b0480fa713fdea82fc",
+    "stage_status": {
+      "checkpoint": "complete",
+      "dataset": "complete",
+      "development_final": "resumed",
+      "development_search": "resumed",
+      "evaluation_prediction": "resumed",
+      "official_evaluator": "resumed"
+    },
+    "status": "complete"
+  },
+  "git_commit": "78bd6b65a6f0374ee9ac389500875bd127cfa8b4",
+  "gpus": [],
+  "python_version": "3.11.15",
+  "random_seed": 42,
+  "run_timestamp_utc": "2026-07-18T09:33:15.358544+00:00",
+  "schema_version": 1,
+  "search_context_id": "1e4f4a851b48c9038e43e00fddd65561b7efed6689ca89b0480fa713fdea82fc",
+  "stage_status": {
+    "checkpoint": "complete",
+    "dataset": "complete",
+    "development_final": "resumed",
+    "development_search": "resumed",
+    "evaluation_prediction": "resumed",
+    "official_evaluator": "resumed"
+  },
+  "torch_version": "2.12.1+cu130"
+}

@@ -1,0 +1,17 @@
+{
+  "best_config_id": "81852729c69c0fcf",
+  "development_summary": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/metrics/development_summary.json",
+  "evaluation_summary": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/metrics/evaluation_summary.json",
+  "execution_context_id": "15a8ad31eb2d3f6f22e7d5e78b944f5fe0ec481ae5d05a6cf7e31e43182c3913",
+  "run_manifest": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/run_manifest.json",
+  "search_context_id": "1e4f4a851b48c9038e43e00fddd65561b7efed6689ca89b0480fa713fdea82fc",
+  "stage_status": {
+    "checkpoint": "complete",
+    "dataset": "complete",
+    "development_final": "resumed",
+    "development_search": "resumed",
+    "evaluation_prediction": "resumed",
+    "official_evaluator": "resumed"
+  },
+  "status": "complete"
+}

@@ -1,0 +1,15 @@
+system,machine_type,section,source_auc,target_auc,pauc,n_source_normal,n_target_normal,n_anomaly
+Midterm fusion reconstruction,ToyCar,0,0.649,0.42679999999999996,0.5042105263157894,50,50,100
+Midterm fusion reconstruction,ToyTrain,0,0.5482,0.5442,0.5073684210526316,50,50,100
+Midterm fusion reconstruction,bearing,0,0.5728,0.48019999999999996,0.5573684210526316,50,50,100
+Midterm fusion reconstruction,fan,0,0.6778000000000001,0.38959999999999995,0.4842105263157895,50,50,100
+Midterm fusion reconstruction,gearbox,0,0.582,0.45860000000000006,0.5168421052631579,50,50,100
+Midterm fusion reconstruction,slider,0,0.6012,0.4894,0.4842105263157895,50,50,100
+Midterm fusion reconstruction,valve,0,0.4296,0.2342,0.48526315789473684,50,50,100
+Patch Log-Mel AE latent Mahalanobis,ToyCar,0,0.7676,0.3006,0.4921052631578947,50,50,100
+Patch Log-Mel AE latent Mahalanobis,ToyTrain,0,0.6304,0.5277999999999999,0.5042105263157894,50,50,100
+Patch Log-Mel AE latent Mahalanobis,bearing,0,0.5942000000000001,0.4924,0.5673684210526315,50,50,100
+Patch Log-Mel AE latent Mahalanobis,fan,0,0.5980000000000001,0.5042,0.49526315789473685,50,50,100
+Patch Log-Mel AE latent Mahalanobis,gearbox,0,0.6032000000000001,0.4982,0.5342105263157895,50,50,100
+Patch Log-Mel AE latent Mahalanobis,slider,0,0.6712,0.4644,0.5047368421052632,50,50,100
+Patch Log-Mel AE latent Mahalanobis,valve,0,0.45,0.5297999999999999,0.5126315789473684,50,50,100

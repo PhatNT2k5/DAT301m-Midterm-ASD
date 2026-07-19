@@ -1,0 +1,11 @@
+{
+  "elapsed_seconds_by_stage": {
+    "checkpoint": 0.6,
+    "dataset": 0.246,
+    "development_final": 98.692,
+    "development_search": 5504.846,
+    "evaluation_prediction": 246.045
+  },
+  "embedding_cache_bytes": 289614570,
+  "embedding_cache_file_count": 19722
+}

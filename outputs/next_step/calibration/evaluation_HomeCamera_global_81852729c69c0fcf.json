@@ -1,0 +1,46 @@
+{
+  "config_id": "81852729c69c0fcf",
+  "dataset": "evaluation",
+  "knn_source": {
+    "alpha": 0.9801980198019802,
+    "center": 0.35174403922392594,
+    "domain_iqr": 0.11725521832704544,
+    "domain_median": 0.3517586886882782,
+    "n_domain": 990,
+    "pooled_iqr": 0.11649434268474579,
+    "pooled_median": 0.35101889073848724,
+    "scale": 0.11724015148264347
+  },
+  "knn_target": {
+    "alpha": 0.3333333333333333,
+    "center": 0.6720166554053626,
+    "domain_iqr": 0.015906833112239838,
+    "domain_median": 0.30482278764247894,
+    "n_domain": 10,
+    "pooled_iqr": 0.41592130064964294,
+    "pooled_median": 0.8556135892868042,
+    "scale": 0.28258314480384195
+  },
+  "machine_type": "HomeCamera",
+  "mahalanobis_source": {
+    "alpha": 0.9801980198019802,
+    "center": 214.2773244121287,
+    "domain_iqr": 134.08876419067383,
+    "domain_median": 214.28079223632812,
+    "n_domain": 990,
+    "pooled_iqr": 133.9599952697754,
+    "pooled_median": 214.1056671142578,
+    "scale": 134.08621431105206
+  },
+  "mahalanobis_target": {
+    "alpha": 0.3333333333333333,
+    "center": 229.81041208902997,
+    "domain_iqr": 73.68558120727539,
+    "domain_median": 173.91915130615234,
+    "n_domain": 10,
+    "pooled_iqr": 133.89320755004883,
+    "pooled_median": 257.75604248046875,
+    "scale": 113.82399876912436
+  },
+  "scale": "global"
+}

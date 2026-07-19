@@ -2,6 +2,8 @@
 
 This folder keeps the original project structure, but the training code has been upgraded from a CPU smoke run to a more serious reproducible baseline.
 
+The frozen-PANNs next-step implementation is intentionally separate in `asd_next_step/` and `run_panns_next_step.py`. See `../README_NEXT_STEP.md` for its Conda `torch` workflow. Nothing in that pipeline changes the commands documented below.
+
 ## What changed
 
 The optimized version changes the parts that mattered most for the weak midterm metrics:

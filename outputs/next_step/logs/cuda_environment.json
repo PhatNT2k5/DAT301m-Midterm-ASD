@@ -1,0 +1,121 @@
+{
+  "checkpoint": {
+    "exists": true,
+    "metadata": {
+      "md5": "362fc5ff18f1d6ad2f6d464b45893f2c",
+      "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth",
+      "sha256": "e2ee543a27919542c2ea03eabaa70b24dcd4e6c8e05621de6b67a94e4c5058e6",
+      "size": 358668570,
+      "url": "https://zenodo.org/records/3987831/files/Cnn14_16k_mAP%3D0.438.pth?download=1",
+      "verified_at": "2026-07-18T09:18:57.367622+00:00"
+    },
+    "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth",
+    "size": 358668570,
+    "verified": true
+  },
+  "dataset": {
+    "exists": true,
+    "root": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets",
+    "splits": {
+      "additional": {
+        "exists": true,
+        "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets/Additional training dataset",
+        "wav_count": 8800
+      },
+      "development": {
+        "exists": true,
+        "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets/Development dataset",
+        "wav_count": 9100
+      },
+      "evaluation": {
+        "exists": true,
+        "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/Datasets/Evaluation dataset",
+        "wav_count": 1600
+      }
+    },
+    "total_wav_count": 19500
+  },
+  "memory": {
+    "available": true,
+    "available_bytes": 8616386560,
+    "available_gib": 8.025,
+    "total_bytes": 15968739328,
+    "total_gib": 14.872
+  },
+  "packages": {
+    "PyYAML": {
+      "available": true,
+      "version": "6.0.3"
+    },
+    "librosa": {
+      "available": true,
+      "version": "0.11.0"
+    },
+    "matplotlib": {
+      "available": true,
+      "version": "3.11.0"
+    },
+    "numpy": {
+      "available": true,
+      "version": "2.4.6"
+    },
+    "pandas": {
+      "available": true,
+      "version": "3.0.3"
+    },
+    "psutil": {
+      "available": true,
+      "version": "7.2.2"
+    },
+    "pytest": {
+      "available": true,
+      "version": "9.1.1"
+    },
+    "requests": {
+      "available": true,
+      "version": "2.34.2"
+    },
+    "scikit-learn": {
+      "available": true,
+      "version": "1.9.0"
+    },
+    "scipy": {
+      "available": true,
+      "version": "1.17.1"
+    },
+    "soundfile": {
+      "available": true,
+      "version": "0.14.0"
+    },
+    "torch": {
+      "available": true,
+      "version": "2.12.1"
+    },
+    "torchaudio": {
+      "available": true,
+      "version": "2.11.0"
+    },
+    "tqdm": {
+      "available": true,
+      "version": "4.68.3"
+    }
+  },
+  "platform": {
+    "machine": "x86_64",
+    "release": "7.0.0-28-generic",
+    "system": "Linux"
+  },
+  "python": {
+    "executable": "/home/fod/miniconda3/envs/torch/bin/python",
+    "implementation": "CPython",
+    "version": "3.11.15"
+  },
+  "torch": {
+    "available": true,
+    "cuda_available": false,
+    "cuda_version": "13.0",
+    "cudnn_version": 92000,
+    "gpus": [],
+    "version": "2.12.1+cu130"
+  }
+}

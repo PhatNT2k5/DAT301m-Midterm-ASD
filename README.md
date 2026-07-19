@@ -10,6 +10,22 @@ This is a **midterm baseline project**, not a final high-performance DCASE submi
 
 Current development results are weak and close to random for several machines, especially `valve`. This is expected for a simple reconstruction baseline on this task. Stronger systems usually use pretrained audio embeddings, Mahalanobis/KNN scoring, domain adaptation, and ensembles.
 
+## PANNs Next-Step Pipeline
+
+The repository now also contains a separate PyTorch pipeline that implements the next sprint shown in the Midterm slides:
+
+```text
+PANNs Cnn14_16k
+ -> local/global normal-training embeddings
+ -> source/target Memory Banks
+ -> cosine kNN and pooled-covariance Mahalanobis scores
+ -> leakage-safe OOF domain calibration
+ -> empirical-rank ensemble
+ -> official Development metrics and Evaluation submission files
+```
+
+The Midterm Autoencoder commands and artifacts remain unchanged. The new pipeline uses the Conda environment `torch`, writes only below `outputs/next_step/`, and is documented end to end in [README_NEXT_STEP.md](README_NEXT_STEP.md). The recommended long-run commands pass `--device cuda --amp`, while `check-env --require-cuda` prevents accidental CPU execution.
+
 ## Repository Structure
 
 ```text
@@ -37,7 +53,7 @@ Current development results are weak and close to random for several machines, e
 `-- .gitignore
 ```
 
-The local `datasets/` folder and `outputs/features/` cache are intentionally ignored by Git because they are large.
+The local `Datasets/` folder and `outputs/features/` cache are intentionally ignored by Git because they are large.
 
 ## Dataset
 
@@ -48,7 +64,7 @@ https://dcase.community/challenge2025/task-first-shot-unsupervised-anomalous-sou
 This project expects the extracted data to be arranged like this:
 
 ```text
-datasets/
+Datasets/
 |-- Development dataset/
 |   |-- bearing/
 |   |-- fan/
@@ -317,7 +333,7 @@ The repository keeps code, reports, slides, notebooks, metrics, plots, predictio
 Current limitations:
 
 - Simple autoencoder reconstruction scoring is weak for this DCASE task.
-- No final blind evaluation submission generator is implemented yet.
+- The Midterm Autoencoder CLI does not generate a blind Evaluation submission; the separate PANNs next-step CLI now provides this flow.
 - Intel Arc GPU support on native Windows TensorFlow is experimental.
 
 Possible improvements:

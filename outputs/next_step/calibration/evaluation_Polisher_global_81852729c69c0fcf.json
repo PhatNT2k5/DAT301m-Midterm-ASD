@@ -1,0 +1,46 @@
+{
+  "config_id": "81852729c69c0fcf",
+  "dataset": "evaluation",
+  "knn_source": {
+    "alpha": 0.9801980198019802,
+    "center": 0.08322719351785018,
+    "domain_iqr": 0.07994155772030354,
+    "domain_median": 0.08321426063776016,
+    "n_domain": 990,
+    "pooled_iqr": 0.08046618569642305,
+    "pooled_median": 0.08386737108230591,
+    "scale": 0.07995194639309798
+  },
+  "knn_target": {
+    "alpha": 0.3333333333333333,
+    "center": 0.48017461597919464,
+    "domain_iqr": 0.5361281484365463,
+    "domain_median": 0.3222401589155197,
+    "n_domain": 10,
+    "pooled_iqr": 0.2821909859776497,
+    "pooled_median": 0.5591418445110321,
+    "scale": 0.3668367067972819
+  },
+  "machine_type": "Polisher",
+  "mahalanobis_source": {
+    "alpha": 0.9801980198019802,
+    "center": 231.07378734928545,
+    "domain_iqr": 156.09512329101562,
+    "domain_median": 231.0548324584961,
+    "n_domain": 990,
+    "pooled_iqr": 157.95084381103516,
+    "pooled_median": 232.01205444335938,
+    "scale": 156.13187023200612
+  },
+  "mahalanobis_target": {
+    "alpha": 0.3333333333333333,
+    "center": 435.39997355143225,
+    "domain_iqr": 674.9997863769531,
+    "domain_median": 713.9242553710938,
+    "n_domain": 10,
+    "pooled_iqr": 161.53447341918945,
+    "pooled_median": 296.13783264160156,
+    "scale": 332.689577738444
+  },
+  "scale": "global"
+}

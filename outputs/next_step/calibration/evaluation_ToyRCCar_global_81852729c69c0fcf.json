@@ -1,0 +1,46 @@
+{
+  "config_id": "81852729c69c0fcf",
+  "dataset": "evaluation",
+  "knn_source": {
+    "alpha": 0.9801980198019802,
+    "center": 0.24636836416355454,
+    "domain_iqr": 0.12125018239021301,
+    "domain_median": 0.24637462943792343,
+    "n_domain": 990,
+    "pooled_iqr": 0.12149153649806976,
+    "pooled_median": 0.24605823308229446,
+    "scale": 0.12125496167947751
+  },
+  "knn_target": {
+    "alpha": 0.3333333333333333,
+    "center": 0.6727438320716222,
+    "domain_iqr": 0.13336137682199478,
+    "domain_median": 0.33244942128658295,
+    "n_domain": 10,
+    "pooled_iqr": 0.5741859525442123,
+    "pooled_median": 0.8428910374641418,
+    "scale": 0.4272444273034732
+  },
+  "machine_type": "ToyRCCar",
+  "mahalanobis_source": {
+    "alpha": 0.9801980198019802,
+    "center": 245.60464417108216,
+    "domain_iqr": 131.83124542236328,
+    "domain_median": 245.6057891845703,
+    "n_domain": 990,
+    "pooled_iqr": 131.6852035522461,
+    "pooled_median": 245.54796600341797,
+    "scale": 131.82835350414314
+  },
+  "mahalanobis_target": {
+    "alpha": 0.3333333333333333,
+    "center": 272.11292266845703,
+    "domain_iqr": 66.94511795043945,
+    "domain_median": 239.0807113647461,
+    "n_domain": 10,
+    "pooled_iqr": 130.32294464111328,
+    "pooled_median": 288.6290283203125,
+    "scale": 109.19700241088867
+  },
+  "scale": "global"
+}

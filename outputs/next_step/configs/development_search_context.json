@@ -1,0 +1,129 @@
+{
+  "details": {
+    "audio": {
+      "fmax": 8000,
+      "fmin": 50,
+      "hop_size": 160,
+      "include_global": true,
+      "local_hop_seconds": 1.0,
+      "local_window_seconds": 2.0,
+      "mel_bins": 64,
+      "mono": true,
+      "peak_normalize": false,
+      "sample_rate": 16000,
+      "trim_silence": false,
+      "window_size": 512
+    },
+    "calibration": {
+      "folds": 5,
+      "minimum_scale": 1e-06,
+      "shrinkage_strength": 20.0,
+      "threshold_quantile": 0.99
+    },
+    "checkpoint": {
+      "md5": "362fc5ff18f1d6ad2f6d464b45893f2c",
+      "path": "/home/fod/mon_hoc/DAT/DAT301m-Midterm-ASD/outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth",
+      "sha256": "e2ee543a27919542c2ea03eabaa70b24dcd4e6c8e05621de6b67a94e4c5058e6",
+      "size": 358668570,
+      "url": "https://zenodo.org/records/3987831/files/Cnn14_16k_mAP%3D0.438.pth?download=1"
+    },
+    "development_index": {
+      "row_count": 9100,
+      "sha256": "976d6023c011455cb4dddbb1c587a516de8edf7f9e30bd1f6ffac7a1d1b26e07"
+    },
+    "runtime": {
+      "amp_effective": true,
+      "amp_requested": true,
+      "batch_size": "auto",
+      "device_requested": "cuda",
+      "device_resolved": "cuda"
+    },
+    "schema_version": 1,
+    "seed": 42,
+    "source_tree_sha256": "b8d76c4af1a9640bd8536210b302b1437d224d6e782f993a747e010ab84baf7f",
+    "subset": {
+      "max_test": null,
+      "max_train": null
+    },
+    "yaml_config": {
+      "calibration": {
+        "folds": 5,
+        "minimum_scale": 1e-06,
+        "shrinkage_strength": 20.0,
+        "threshold_quantile": 0.99
+      },
+      "datasets": {
+        "additional_record_id": "15392814",
+        "development_record_id": "15097779",
+        "evaluation_record_id": "15519362",
+        "include_supplemental": false
+      },
+      "panns": {
+        "checkpoint": "outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth",
+        "embedding_dim": 2048,
+        "fmax": 8000,
+        "fmin": 50,
+        "frozen": true,
+        "hop_size": 160,
+        "mel_bins": 64,
+        "model": "Cnn14_16k",
+        "sample_rate": 16000,
+        "window_size": 512
+      },
+      "representations": {
+        "include_global": true,
+        "local_hop_seconds": 1.0,
+        "local_window_seconds": 2.0
+      },
+      "runtime": {
+        "amp": true,
+        "batch_size": "auto",
+        "batch_size_candidates": [
+          32,
+          16,
+          8,
+          4,
+          1
+        ],
+        "cache_dtype": "float16",
+        "workers": 2
+      },
+      "search_space": {
+        "knn_ensemble_weight": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "knn_k": [
+          3,
+          5,
+          10
+        ],
+        "local_global_local_weight": [
+          0.6,
+          0.75
+        ],
+        "local_top_k_ratio": [
+          0.2,
+          0.33,
+          0.5
+        ],
+        "pca_dim": [
+          64,
+          128,
+          256
+        ],
+        "representation_mode": [
+          "local",
+          "global",
+          "local_global"
+        ],
+        "stage_a_backend_weight": 0.5,
+        "stage_a_local_weight": 0.75,
+        "stage_b_top_configs": 10
+      },
+      "seed": 42
+    }
+  },
+  "search_context_id": "1e4f4a851b48c9038e43e00fddd65561b7efed6689ca89b0480fa713fdea82fc"
+}

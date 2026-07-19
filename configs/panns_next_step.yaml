@@ -1,0 +1,70 @@
+seed: 42
+
+panns:
+  model: Cnn14_16k
+  checkpoint: outputs/next_step/checkpoints/Cnn14_16k_mAP=0.438.pth
+  sample_rate: 16000
+  window_size: 512
+  hop_size: 160
+  mel_bins: 64
+  fmin: 50
+  fmax: 8000
+  embedding_dim: 2048
+  frozen: true
+
+representations:
+  local_window_seconds: 2.0
+  local_hop_seconds: 1.0
+  include_global: true
+
+calibration:
+  folds: 5
+  shrinkage_strength: 20.0
+  minimum_scale: 1.0e-6
+  threshold_quantile: 0.99
+
+search_space:
+  representation_mode:
+    - local
+    - global
+    - local_global
+  pca_dim:
+    - 64
+    - 128
+    - 256
+  knn_k:
+    - 3
+    - 5
+    - 10
+  local_top_k_ratio:
+    - 0.20
+    - 0.33
+    - 0.50
+  knn_ensemble_weight:
+    - 0.25
+    - 0.50
+    - 0.75
+  local_global_local_weight:
+    - 0.60
+    - 0.75
+  stage_a_backend_weight: 0.50
+  stage_a_local_weight: 0.75
+  stage_b_top_configs: 10
+
+runtime:
+  batch_size: auto
+  batch_size_candidates:
+    - 32
+    - 16
+    - 8
+    - 4
+    - 1
+  amp: true
+  workers: 2
+  cache_dtype: float16
+
+datasets:
+  development_record_id: "15097779"
+  additional_record_id: "15392814"
+  evaluation_record_id: "15519362"
+  include_supplemental: false
